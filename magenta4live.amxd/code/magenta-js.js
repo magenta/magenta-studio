@@ -28,11 +28,23 @@ function out(responseId, data){
 /**
  * Main interface to remotely invoking functions
  */
+var REMOTE_METHODS = {
+	tracks : tracks,
+	clips : clips,
+	get_notes : get_notes,
+	set_notes : set_notes,
+	set_track_length : set_track_length
+}
+
 function remote_invoke(method, args, responseId){
 	try {
 		post("received recponseId " + responseId + "\n");
+		if (typeof method !== 'string' || !Object.prototype.hasOwnProperty.call(REMOTE_METHODS, method)){
+			out(responseId, { error : 'method not allowed' })
+			return
+		}
 		args = JSON.parse(args)
-		var response = this[method](args)
+		var response = REMOTE_METHODS[method](args)
 		out(responseId, response)
 	} catch (e){
 		out(responseId, { error : e })
