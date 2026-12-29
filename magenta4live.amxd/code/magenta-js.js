@@ -26,7 +26,7 @@ function out(responseId, data){
 }
 
 /**
- * Main interface to remotely invoking functions
+ * Main interface for remotely invoking functions
  */
 var REMOTE_METHODS = {
 	tracks : tracks,
@@ -38,7 +38,7 @@ var REMOTE_METHODS = {
 
 function remote_invoke(method, args, responseId){
 	try {
-		post("received recponseId " + responseId + "\n");
+		post("received responseId " + responseId + "\n");
 		if (typeof method !== 'string' || !Object.prototype.hasOwnProperty.call(REMOTE_METHODS, method)){
 			out(responseId, { error : 'method not allowed' })
 			return
